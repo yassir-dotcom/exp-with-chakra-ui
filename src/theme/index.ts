@@ -64,6 +64,32 @@ const config = defineConfig({
           800: { value: "#f08c00" },
           900: { value: "#e67700" },
         },
+        // InputField colors from Figma (exact values - do not change)
+        input: {
+          text: {
+            primary: { value: "#111322" },
+            secondary: { value: "#404968" },
+            placeholder: { value: "#7d89b0" },
+            quaternary: { value: "#5d6b98" },
+            error: { value: "#d92d20" },
+          },
+          border: {
+            primary: { value: "#b9c0d4" },
+            brand: { value: "#3658d8" },
+            error: { value: "#f04438" },
+            disabled: { value: "#b9c0d4" },
+          },
+          bg: {
+            primary: { value: "#ffffff" },
+            disabled: { value: "#eff1f5" },
+          },
+          brand: {
+            accent: { value: "#2546c1" },
+          },
+          focus: {
+            ring: { value: "rgba(69, 89, 224, 0.1)" },
+          },
+        },
       },
       fonts: {
         heading: { value: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif" },

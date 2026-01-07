@@ -2,6 +2,7 @@
 import { forwardRef, useState } from "react";
 import { chakra, Input as ChakraInput } from "@chakra-ui/react";
 import { css } from "@emotion/react";
+import { system } from "../../../theme";
 
 export type InputFieldVariant = "default" | "filled" | "focus" | "disabled" | "error";
 export type InputFieldSize = "sm" | "md" | "lg";
@@ -37,21 +38,35 @@ export interface InputFieldProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   errorMessage?: string;
 }
 
-// Design tokens from Figma
+// Get colors from theme tokens
+const getTokenValue = (path: string): string => {
+  const parts = path.split(".");
+  let current: unknown = system._config.theme?.tokens?.colors;
+  for (const part of parts) {
+    if (current && typeof current === "object" && part in current) {
+      current = (current as Record<string, unknown>)[part];
+    } else {
+      return "";
+    }
+  }
+  return (current as { value: string })?.value || "";
+};
+
+// Colors pulled from theme tokens (src/theme/index.ts)
 const colors = {
-  textSecondary: "#404968",
-  textPlaceholder: "#7d89b0",
-  textPrimary: "#111322",
-  textQuaternary: "#5d6b98",
-  textError: "#d92d20",
-  borderPrimary: "#b9c0d4",
-  borderBrand: "#3658d8",
-  borderError: "#f04438",
-  borderDisabled: "#b9c0d4",
-  bgPrimary: "white",
-  bgDisabled: "#eff1f5",
-  brandAccent: "#2546c1",
-  focusRing: "rgba(69, 89, 224, 0.1)",
+  textSecondary: getTokenValue("input.text.secondary"),
+  textPlaceholder: getTokenValue("input.text.placeholder"),
+  textPrimary: getTokenValue("input.text.primary"),
+  textQuaternary: getTokenValue("input.text.quaternary"),
+  textError: getTokenValue("input.text.error"),
+  borderPrimary: getTokenValue("input.border.primary"),
+  borderBrand: getTokenValue("input.border.brand"),
+  borderError: getTokenValue("input.border.error"),
+  borderDisabled: getTokenValue("input.border.disabled"),
+  bgPrimary: getTokenValue("input.bg.primary"),
+  bgDisabled: getTokenValue("input.bg.disabled"),
+  brandAccent: getTokenValue("input.brand.accent"),
+  focusRing: getTokenValue("input.focus.ring"),
 };
 
 // Size configurations
